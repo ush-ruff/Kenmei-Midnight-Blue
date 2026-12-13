@@ -3,7 +3,7 @@
 @namespace      github.com/ush-ruff
 @homepageURL    https://github.com/ush-ruff/Kenmei-Midnight-Blue
 @updateURL      https://github.com/ush-ruff/Kenmei-Midnight-Blue/raw/main/kenmei.user.css
-@version        0.29.0
+@version        0.30.0
 @description    A dark blue theme for Kenmei manga tracker
 @author         ushruff
 @preprocessor   stylus
@@ -512,6 +512,10 @@
           background-color: var(--bg-2);
           color: var(--cl-2);
         }
+        
+        .bg-control {
+          background-color: var(--bg-2);
+        }
       }
 
       /* Checkbox */
@@ -522,6 +526,10 @@
 
       .checkbox.bg-blue-600 {
         background-color: var(--accent-1);
+      }
+      
+      [data-state="checked"] .text-highlight {
+        color: var(--accent-1);
       }
 
       /* Separator*/
@@ -1572,10 +1580,16 @@
       [data-slot="tabs-list"] {
         background-color: var(--bg-1);
         
-        [data-state="active"],
+        [data-state="active"] {
+          color: var(--accent-1);
+        }
+        
         > div:first-child {
           background-color: var(--accent-1);
-          color: var(--cl-1);
+          
+          ~ [data-state="active"] {
+            color: var(--cl-1);
+          }
         }
       }
     }
@@ -1584,12 +1598,14 @@
     [id^="radix-vue-dialog-content-v-"],
     [id^="radix-vue-dialog-content-v-"] #upsert-entry-panel, 
     [id^="reka-dialog-content-v"], 
-    [id^="reka-dialog-content-v"] #upsert-entry-panel {
+    [id^="reka-dialog-content-v"] #upsert-entry-panel,
+    .search {
       .panel {
         background-color: var(--bg-3);
       }
 
-      .wrapper--search-input {
+      .wrapper--search-input,
+      .search-header {
         background-color: var(--bg-3);
         
         input {
@@ -1623,7 +1639,9 @@
         color: var(--cl-3);
       }
 
-      .highlight {
+      .highlight,
+      .search-highlight, 
+      .title {
         color: var(--accent-1);
       }
 
@@ -1649,8 +1667,55 @@
         background-color: var(--bg-5);
       }
       
+      .bg-primary svg, 
       .checkbox svg {
         color: var(--cl-1);
+      }
+      
+      .search-row[data-v-1103ce0c]:has(.actions):is(:hover, :has(:focus-visible), .search-row--held) {
+        background-color: var(--bg-1);
+      }
+      
+      .scrim {
+        --row-fill: var(--bg-1);
+      }
+      
+      [data-slot="tabs-list"] {
+        background-color: transparent;
+      }
+      
+      [data-state="active"] .in-data-\[state\=active\]\:text-foreground {
+        background-color: var(--accent-1);
+        color: var(--cl-1);
+      }
+      
+      .hover\:text-gray-700:hover {
+        color: var(--cl-3);
+      }
+      
+      .text-muted-foreground {
+        background-color: var(--bg-5);
+        color: var(--cl-3);
+      }
+      
+      .genre {
+        background-color: var(--bg-5);
+        color: var(--cl-2);
+      }
+      
+      .text-gray-700 {
+        border-color: var(--bg-5);
+        color: var(--cl-3);
+      }
+      
+      .bg-control {
+        background-color: var(--bg-3);
+        border-color: var(--bg-3);
+        color: var(--cl-3);
+      }
+      
+      .footer {
+        border-color: var(--bg-1);
       }
     }
     

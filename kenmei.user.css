@@ -3,7 +3,7 @@
 @namespace      github.com/ush-ruff
 @homepageURL    https://github.com/ush-ruff/Kenmei-Midnight-Blue
 @updateURL      https://github.com/ush-ruff/Kenmei-Midnight-Blue/raw/main/kenmei.user.css
-@version        0.30.0
+@version        0.30.1
 @description    A dark blue theme for Kenmei manga tracker
 @author         ushruff
 @preprocessor   stylus
@@ -1631,8 +1631,14 @@
         background-color: var(--bg-5);
       }
       
+      .search-row:hover,
       .list--item:hover {
         background-color: var(--bg-1);
+      }
+      
+      .search-row, .search-recent {
+        --row-fill: var(--bg-1);
+        --control-foreground: var(--cl-3);
       }
 
       .list--item_title {
@@ -1643,6 +1649,10 @@
       .search-highlight, 
       .title {
         color: var(--accent-1);
+      }
+      
+      .username {
+        color: var(--cl-3);
       }
 
       .primary {

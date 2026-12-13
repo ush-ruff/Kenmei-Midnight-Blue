@@ -3,7 +3,7 @@
 @namespace      github.com/ush-ruff
 @homepageURL    https://github.com/ush-ruff/Kenmei-Midnight-Blue
 @updateURL      https://github.com/ush-ruff/Kenmei-Midnight-Blue/raw/main/kenmei.user.css
-@version        0.28.0
+@version        0.29.0
 @description    A dark blue theme for Kenmei manga tracker
 @author         ushruff
 @preprocessor   stylus
@@ -68,6 +68,11 @@
 
       --accent-1: #4EA8DE;
       --accent-2: #48BFE3;
+      
+      --link: var(--accent-1);
+      --link-hover: var(--accent-2);
+      
+      --foreground: var(--cl-2);
       
       scrollbar-color: var(--bg-5) var(--bg-3);
       scrollbar-width: thin;
@@ -184,6 +189,14 @@
     .focus_text-gray-900:focus {
       color: var(--cl-1);
     }
+    
+    .text-red-600 {
+      color: #dc2626;
+    }
+    
+    .hover\:text-red-700:hover {
+      color: #822222;
+    }
 
     /* Borders */
     .border-gray-100 {
@@ -291,6 +304,10 @@
       background-color: var(--bg-2);
       border-color: var(--bg-5);
       color: var(--cl-2);
+      
+      [data-description] {
+        color: var(--cl-4);
+      }
     }
     
     .group.toast .group-\[\.toast\]_text-gray-500 {
@@ -439,17 +456,20 @@
     [id^="radix-vue-select-content-v"], 
     [id^="radix-vue-popover-content-v"], 
     [id^="reka-select-content"], 
-    [id^="reka-dropdown-menu-content"] {
+    [id^="reka-dropdown-menu-content"], 
+    [id^="reka-popover-content-v"] {
       background-color: var(--bg-4);
       border: 1px solid var(--bg-4);
       scrollbar-width: thin;
       
-      .bg-white {
+      .bg-white,
+      .bg-popover {
         background-color: var(--bg-4);
       }
 
       /* Search */
-      [cmdk-input-wrapper] {
+      [cmdk-input-wrapper], 
+      [data-slot="command-input-wrapper"]{
         border-color: var(--bg-1);
         color: var(--cl-3);
       }
@@ -895,8 +915,13 @@
       .the-dashboard-list li + li,
       .the-dashboard-header,
       .the-dashboard-footer,
+      .the-dashboard-list > ul > li,
       .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
         border-color: var(--bg-4);
+      }
+      
+      .summary p {
+        color: var(--cl-3);
       }
 
       /* List Style */
@@ -1136,7 +1161,9 @@
         }
       }
       
-      .actions-bar {
+      .actions-bar, 
+      .command-bar {
+        --divider: var(--bg-1);
         background-color: var(--bg-3);
         color: var(--cl-3);
         
@@ -1149,6 +1176,11 @@
         }
         
         .hover\:text-gray-900:hover {
+          color: var(--cl-1);
+        }
+        
+        button:is(:hover, :focus-visible) {
+          background-color: var(--bg-5);
           color: var(--cl-1);
         }
       }
@@ -1201,6 +1233,10 @@
       
       .bg-divider {
         background-color: var(--bg-1);
+      }
+      
+      &.text-gray-800 {
+        color: var(--cl-4);
       }
     }
 
@@ -1336,15 +1372,20 @@
       }
 
       [aria-controls^="radix-vue-select-content"], 
-      [aria-controls^="radix-vue-popover-content"], 
-      .variant--select {
+      [aria-controls^="radix-vue-popover-content"] {
         background-color: var(--bg-1);
         border-color: var(--bg-3);
         color: var(--cl-2);
       }
+      
+      .variant--select {
+        background-color: var(--bg-1) !important;
+        border-color: var(--bg-3) !important;
+        color: var(--cl-2) !important;
+      }
 
       .variant--select .selected-values {
-        .bg-gray-100 {
+        .bg-gray-100, div[data-slot="badge"] {
           background-color: var(--bg-5);
           color: var(--cl-2);
         }
@@ -1487,6 +1528,7 @@
     [id^="radix-vue-dialog-content-v-"], 
     [id^="reka-dialog-content-v"] {
       /* Add Notes */
+      textarea,
       textarea[id^="textarea"] {
         --tw-ring-color: var(--bg-4);
         background-color: var(--bg-1);
@@ -1509,6 +1551,10 @@
         color: var(--cl-2);
       }
       
+      .ring-gray-300 {
+        --tw-ring-color: var(--accent-1);
+      }
+      
       /* Tabs */
       .tab {
         color: var(--cl-3);
@@ -1521,6 +1567,16 @@
       .active-tab {
         border-color: var(--accent-1);
         color: var(--accent-1);
+      }
+      
+      [data-slot="tabs-list"] {
+        background-color: var(--bg-1);
+        
+        [data-state="active"],
+        > div:first-child {
+          background-color: var(--accent-1);
+          color: var(--cl-1);
+        }
       }
     }
 
@@ -1592,6 +1648,10 @@
       .img-wrapper {
         background-color: var(--bg-5);
       }
+      
+      .checkbox svg {
+        color: var(--cl-1);
+      }
     }
     
     [aria-controls^="radix-vue-select-content"] {
@@ -1655,6 +1715,17 @@
         }
       }
       
+      .link + button {
+        background-color: var(--bg-4);
+        border-color: var(--bg-4);
+        color: var(--cl-3);
+        
+        &:is(:hover, :focus-visible) {
+          background-color: var(--bg-3);
+          color: var(--cl-2);
+        }
+      }
+      
       /* Summary */
       section:has(> #tags) .dark_bg-gray-900 {
         padding: 0.2rem 0.7rem;
@@ -1676,6 +1747,10 @@
       .active-tab, .router-link-active.router-link-exact-active {
         border-color: var(--accent-1);
         color: var(--accent-1);
+      }
+      
+      [data-slot="tabs-list"] > div:first-child {
+        background-color: var(--accent-1);
       }
 
       /* Main Content */
